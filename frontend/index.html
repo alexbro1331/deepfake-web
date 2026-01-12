@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Deepfake/Reality Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <div class="main-container">
+    <header class="hero-section">
+      <h1 class="hero-title">Reality <span class="gradient-text">Scanner</span></h1>
+      <p class="hero-subtitle">Advanced AI forensics to detect synthetic media manipulation.</p>
+    </header>
+
+    <main class="scanner-interface">
+      
+      <div class="mode-switch">
+        <button class="mode-btn active" data-mode="image">Image Scan</button>
+        <button class="mode-btn" data-mode="video">Video Scan</button>
+      </div>
+
+      <div class="upload-zone" id="dropZone">
+        <input id="fileInput" type="file" accept="image/*,video/mp4,video/x-m4v" hidden>
+        <label for="fileInput" class="upload-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path><polyline points="16 16 12 12 8 16"></polyline></svg>
+          <span id="fileNameDisplay">Drag & Drop Image or MP4 Video</span>
+        </label>
+      </div>
+
+      <button id="analyzeBtn" class="cyber-button" disabled>
+        <span class="btn-text">Initiate Scan</span>
+        <span class="loading-spinner hidden"></span>
+      </button>
+
+      <div id="analysisSection" class="analysis-container hidden">
+        <div class="preview-wrapper">
+            <div id="mediaContainer" class="preview-frame"></div> 
+            <div id="verdictBadge" class="verdict-badge hidden"></div>
+        </div>
+        <div id="result" class="result-data"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

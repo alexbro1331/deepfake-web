@@ -1,0 +1,299 @@
+/* frontend/styles.css - Final Complete Version */
+
+/* --- Variables & Reset --- */
+:root {
+    --bg-dark: #050a14;
+    --bg-card: rgba(20, 25, 40, 0.7);
+    --text-primary: #ffffff;
+    --text-secondary: #a0a8c0;
+    --accent-cyan: #00f2ff; /* The new "Green" */
+    --accent-magenta: #ff00ff; /* For Deepfake/Danger */
+    --font-stack: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* --- Background Effect --- */
+/* Subtle glowing mesh background */
+.bg-mesh {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(0, 242, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+    filter: blur(60px);
+}
+
+/* --- Layout --- */
+.main-container {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+/* --- Hero Section --- */
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, var(--accent-cyan), var(--accent-magenta));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+}
+
+/* --- Mode Switcher (Tabs) --- */
+.mode-switch {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-secondary);
+  padding: 8px 24px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: var(--font-stack);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.mode-btn.active {
+  background: var(--accent-cyan);
+  color: var(--bg-dark);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+}
+
+.mode-btn:hover:not(.active) {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+/* --- Upload Zone (Custom File Input) --- */
+.upload-zone {
+    margin-bottom: 20px;
+}
+
+/* Hide the ugly default checkbox */
+#fileInput[hidden] { display: none; }
+
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    border: 2px dashed rgba(0, 242, 255, 0.3);
+    border-radius: 16px;
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-secondary);
+}
+
+.upload-label:hover, .upload-label.drag-active {
+    border-color: var(--accent-cyan);
+    background: rgba(0, 242, 255, 0.05);
+    color: var(--text-primary);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+}
+
+.upload-icon { margin-bottom: 15px; color: var(--accent-cyan); }
+
+/* --- Cyber Button --- */
+.cyber-button {
+    width: 100%;
+    max-width: 400px;
+    padding: 18px 32px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: var(--font-stack);
+    color: var(--bg-dark);
+    background: var(--accent-cyan);
+    border: none;
+    border-radius: 50px; /* Pill shape like inspiration */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cyber-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.7);
+}
+
+.cyber-button:disabled {
+    background: var(--text-secondary);
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+/* --- Analysis Section --- */
+.analysis-container {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Preview Image Styling */
+.preview-wrapper {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+.preview-frame img {
+    max-width: 100%;
+    max-height: 500px;
+    border-radius: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: border-color 0.5s ease;
+}
+
+/* Video Player Styling */
+video {
+  max-width: 100%;
+  max-height: 500px;
+  border-radius: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Final Verdict Badge displayed over image */
+.verdict-badge {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 40px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    white-space: nowrap;
+    z-index: 10;
+}
+.verdict-real { background: var(--accent-cyan); color: var(--bg-dark); box-shadow: 0 0 20px var(--accent-cyan); }
+.verdict-fake { background: var(--accent-magenta); color: white; box-shadow: 0 0 20px var(--accent-magenta);}
+
+
+/* Results Data Styling */
+.result-summary {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.summary-stat { font-size: 1.1rem; margin: 10px 0; color: var(--text-secondary); }
+.stat-value { color: var(--text-primary); font-weight: 700; font-size: 1.3rem; margin-left: 10px;}
+
+/* Individual Face Detection Cards */
+.det-block {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid var(--text-secondary);
+    margin-bottom: 15px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.det-block:hover { background: rgba(255, 255, 255, 0.07); transform: translateX(5px);}
+.det-block.is-fake { border-left-color: var(--accent-magenta); }
+.det-block.is-real { border-left-color: var(--accent-cyan); }
+
+.det-info { flex-grow: 1; }
+.face-id { font-weight: 700; margin-bottom: 5px; display: block;}
+.face-scores { color: var(--text-secondary); font-size: 0.9rem; }
+.heatmap-link {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--accent-cyan);
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+.heatmap-link:hover { background: var(--accent-cyan); color: var(--bg-dark); }
+
+/* --- Utilities & Animations --- */
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translateX(-50%) scale(0.5); }
+    to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    width: 20px; height: 20px;
+    border: 3px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--bg-dark);
+    animation: spin 1s ease-in-out infinite;
+    margin-left: 10px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .det-block { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .heatmap-link { width: 100%; text-align: center; }
+}
